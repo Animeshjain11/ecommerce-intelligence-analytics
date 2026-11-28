@@ -1,0 +1,36 @@
+{
+  "name": "E-Commerce Intelligence",
+  "dataColors": [
+    "#2563EB",
+    "#0D9488",
+    "#F59E0B",
+    "#7C3AED",
+    "#DC2626",
+    "#0891B2",
+    "#65A30D",
+    "#DB2777"
+  ],
+  "background": "#F8FAFC",
+  "foreground": "#1E293B",
+  "tableAccent": "#2563EB",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "color": { "solid": { "color": "#1E293B" } },
+            "fontSize": 12,
+            "fontFamily": "Arial",
+            "bold": true
+          }
+        ],
+        "background": [
+          {
+            "color": { "solid": { "color": "#FFFFFF" } },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

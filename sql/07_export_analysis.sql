@@ -1,4 +1,3 @@
-
 -- 1. Monthly order volume
 \copy (SELECT TO_CHAR(order_purchase_timestamp, 'YYYY-MM') AS order_month, COUNT(*) AS total_orders FROM staging.orders GROUP BY 1 ORDER BY 1) TO 'powerbi/exports/monthly_orders.csv' WITH (FORMAT CSV, HEADER TRUE);
 
@@ -15,4 +14,4 @@
 \copy (SELECT payment_type, COUNT(*) AS payment_records, ROUND(SUM(payment_value), 2) AS total_payment_value, ROUND(AVG(payment_value), 2) AS average_payment_value FROM staging.payments GROUP BY 1 ORDER BY total_payment_value DESC) TO 'powerbi/exports/payment_methods.csv' WITH (FORMAT CSV, HEADER TRUE);
 
 -- 6. Delivery performance
-\copy (SELECT COUNT(*) FILTER (WHERE order_delivered_customer_date IS NOT NULL) AS delivered_orders, ROUND(AVG(EXTRACT(EPOCH FROM (order_delivered_customer_date - order_purchase_timestamp)) / 86400.0) FILTER (WHERE order_delivered_customer_date IS NOT NULL), 2) AS avg_days_to_deliver, COUNT(*) FILTER (WHERE order_delivered_customer_date > order_estimated_delivery_date) AS delivered_late_orders FROM staging.orders) TO 'powerbi/exports/delivery_performance.csv' WITH (FORMAT CSV, HEADER TRUE);
+\copy (SELECT COUNT(*) AS delivered_orders, COUNT(*) FILTER (WHERE order_delivered_customer_date IS NOT NULL) AS delivered_with_date, ROUND(AVG(EXTRACT(EPOCH FROM (order_delivered_customer_date - order_purchase_timestamp)) / 86400.0) FILTER (WHERE order_delivered_customer_date IS NOT NULL), 2) AS avg_days_to_deliver, COUNT(*) FILTER (WHERE order_delivered_customer_date IS NOT NULL AND order_estimated_delivery_date IS NOT NULL AND order_delivered_customer_date > order_estimated_delivery_date) AS delivered_late_orders FROM staging.orders WHERE order_status = 'delivered') TO 'powerbi/exports/delivery_performance.csv' WITH (FORMAT CSV, HEADER TRUE);

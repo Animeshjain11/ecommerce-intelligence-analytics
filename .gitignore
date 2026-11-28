@@ -34,3 +34,19 @@ powerbi_exports.zip
 python/outputs/customer_rfm_analysis.csv
 python/outputs/ml_customer_segmentation.csv
 python/ml/outputs/ml_customer_segmentation_k4.csv
+
+# SQL local backups
+sql/*.backup
+sql/*.backup_*
+.gitignore.backup
+
+# Excel workbooks containing customer/order-level records
+excel/*.xlsx
+
+# Customer/order-level analytical exports
+excel/exports/customer_rfm.csv
+excel/exports/customer_segments.csv
+excel/exports/delivery_performance.csv
+
+# Corrected order-level delivery export - keep local
+excel/exports/delivery_performance_corrected.csv

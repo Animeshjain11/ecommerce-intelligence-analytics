@@ -68,20 +68,31 @@ GROUP BY payment_type
 ORDER BY total_payment_value DESC;
 
 -- 6. Delivery performance
+
 SELECT
+    COUNT(*) AS delivered_orders,
+
     COUNT(*) FILTER (
         WHERE order_delivered_customer_date IS NOT NULL
-    ) AS delivered_orders,
-    ROUND(AVG(
-        EXTRACT(EPOCH FROM (
-            order_delivered_customer_date -
-            order_purchase_timestamp
-        )) / 86400.0
-    ) FILTER (
-        WHERE order_delivered_customer_date IS NOT NULL
-    ), 2) AS avg_days_to_deliver,
+    ) AS delivered_with_date,
+
+    ROUND(
+        AVG(
+            EXTRACT(EPOCH FROM (
+                order_delivered_customer_date -
+                order_purchase_timestamp
+            )) / 86400.0
+        ) FILTER (
+            WHERE order_delivered_customer_date IS NOT NULL
+        ),
+        2
+    ) AS avg_days_to_deliver,
+
     COUNT(*) FILTER (
-        WHERE order_delivered_customer_date >
-              order_estimated_delivery_date
+        WHERE order_delivered_customer_date IS NOT NULL
+          AND order_estimated_delivery_date IS NOT NULL
+          AND order_delivered_customer_date > order_estimated_delivery_date
     ) AS delivered_late_orders
-FROM staging.orders;
+
+FROM staging.orders
+WHERE order_status = 'delivered';

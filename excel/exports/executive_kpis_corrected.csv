@@ -1,0 +1,2 @@
+total_orders,delivered_orders,canceled_orders,total_product_revenue,delivered_product_revenue,total_freight,average_order_value,total_customers,total_products,total_sellers,total_reviews,average_review_score,orders_with_delivery_comparison,on_time_orders,on_time_delivery_percentage
+99441,96478,625,13591643.70,13221498.11,2251909.54,159.33,93358,32951,3095,99224,4.09,96470,88644,91.89
